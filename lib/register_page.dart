@@ -2,76 +2,71 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key});
-
   @override
-  State<RegisterPage> createState() => _RegisterPageState();
+  _RegisterPageState createState() => _RegisterPageState();
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  final _email = TextEditingController();
-  final _password = TextEditingController();
-  final _auth = FirebaseAuth.instance;
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final auth = FirebaseAuth.instance;
 
-  final _formKey = GlobalKey<FormState>();
+  String errorMessage = "";
 
-  Future<void> _register() async {
-    if (!_formKey.currentState!.validate()) return;
+  void registerUser() async {
+    if (emailController.text.isEmpty || passwordController.text.isEmpty) {
+      setState(() {
+        errorMessage = "Email dan Password tidak boleh kosong!";
+      });
+      return;
+    }
 
     try {
-      await _auth.createUserWithEmailAndPassword(
-        email: _email.text,
-        password: _password.text,
+      await auth.createUserWithEmailAndPassword(
+        email: emailController.text,
+        password: passwordController.text,
       );
 
-      if (!mounted) return;
-      Navigator.pop(context);
-      
-    } on FirebaseAuthException catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message ?? "Registrasi gagal")),
-      );
+      Navigator.pop(context); // kembali ke login
+    } catch (e) {
+      setState(() {
+        errorMessage = "Registrasi gagal. Gunakan email yang valid.";
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Registrasi")),
+      appBar: AppBar(title: Text("Registrasi")),
       body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              TextFormField(
-                controller: _email,
-                decoration: const InputDecoration(labelText: "Email"),
-                validator: (v) {
-                  if (v == null || v.isEmpty) return "Email wajib diisi";
-                  if (!v.contains("@")) return "Format email salah";
-                  return null;
-                },
-              ),
-              TextFormField(
-                controller: _password,
-                decoration: const InputDecoration(labelText: "Password"),
-                obscureText: true,
-                validator: (v) {
-                  if (v == null || v.isEmpty) return "Password wajib diisi";
-                  if (v.length < 6) return "Min 6 karakter";
-                  return null;
-                },
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: _register,
-                child: const Text("Daftar"),
-              )
-            ],
-          ),
+        padding: EdgeInsets.all(20),
+        child: Column(
+          children: [
+            TextField(
+              controller: emailController,
+              decoration: InputDecoration(labelText: "Email"),
+            ),
+            TextField(
+              controller: passwordController,
+              decoration: InputDecoration(labelText: "Password"),
+              obscureText: true,
+            ),
+
+            SizedBox(height: 10),
+
+            Text(
+              errorMessage,
+              style: TextStyle(color: Colors.red),
+            ),
+
+            SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: registerUser,
+              child: Text("Daftar"),
+            )
+          ],
         ),
       ),
     );

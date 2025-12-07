@@ -1,27 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'login_page.dart';
+
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  final auth = FirebaseAuth.instance;
+
+  HomePage({super.key});
+
+  void logout(BuildContext context) async {
+    await auth.signOut();
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => LoginPage()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final user = FirebaseAuth.instance.currentUser;
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Beranda"),
+        title: Text("Home Page"),
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () => FirebaseAuth.instance.signOut(),
+            onPressed: () => logout(context),
+            icon: Icon(Icons.logout),
           )
         ],
       ),
       body: Center(
         child: Text(
-          "Selamat datang, ${user?.email ?? 'Pengguna'}!",
-          style: const TextStyle(fontSize: 18),
+          "Selamat datang!",
+          style: TextStyle(fontSize: 22),
         ),
       ),
     );
