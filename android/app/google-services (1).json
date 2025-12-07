@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "393791965574",
+    "project_id": "mikayla-mobile5",
+    "storage_bucket": "mikayla-mobile5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:393791965574:android:be9131fb5400ae386c4407",
+        "android_client_info": {
+          "package_name": "com.example.t9"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtnHJqLwhrdPL2klKdnd8YSdkd1r1-o-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:393791965574:android:e81c877fdc0789416c4407",
+        "android_client_info": {
+          "package_name": "com.example.tugas9"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtnHJqLwhrdPL2klKdnd8YSdkd1r1-o-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
