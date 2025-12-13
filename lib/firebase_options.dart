@@ -85,4 +85,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'mikayla-mobile5.firebasestorage.app',
     measurementId: 'G-6LS35NVD5J',
   );
+
 }
